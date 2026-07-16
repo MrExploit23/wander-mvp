@@ -2,7 +2,48 @@
 
 Aplicação móvel (iOS e Android) onde os utilizadores criam, documentam, descobrem, avaliam, partilham e copiam viagens e itinerários.
 
-> Estado atual: **protótipo navegável** (frontend com dados fictícios, sem backend). Os documentos abaixo definem o produto, a arquitetura e o plano de implementação; o código atual corresponde à interface do MVP e servirá de base às fases seguintes.
+> Estado atual: **MVP visual navegável e publicado** (frontend com dados fictícios, sem backend). O foco desta versão é apresentar o conceito, os principais percursos e a qualidade visual do produto.
+
+**Demo pública:** [mrexploit23.github.io/wander-mvp](https://mrexploit23.github.io/wander-mvp/)
+
+## Progresso do MVP
+
+Última atualização: **16 de julho de 2026**
+
+| Área | Estado | Implementado nesta versão |
+|---|---|---|
+| Fundação Expo | ✅ Concluído para o protótipo | Expo SDK 57, TypeScript estrito, Expo Router e estrutura modular |
+| Identidade visual | ✅ Concluído | Paleta premium, tipografia, espaçamento, raios, sombras, estados e hierarquia consistentes |
+| Design system | ✅ Concluído | Botões, inputs, chips, avatares, cartões, listas, tabs, estados vazios e componentes de ecrã reutilizáveis |
+| Entrada e autenticação visual | ✅ Concluído | Welcome, criar conta, entrar e recuperar palavra-passe; autenticação ainda simulada |
+| Navegação principal | ✅ Concluído para apresentação | Feed, Explorar, Criar, Guardadas e Perfil |
+| Descoberta e social | ✅ Concluído visualmente | Pesquisa, notificações, perfis públicos, gostos, comentários e avaliações simulados |
+| Viagens | ✅ Concluído visualmente | Detalhe da viagem, itinerário, mapa ilustrativo, fotografias, despesas e cópia de itinerário |
+| Preferências | ✅ Concluído visualmente | Tema claro/escuro, idioma português/inglês e sessão simulada com Zustand |
+| Conteúdo de demonstração | ✅ Concluído | Dados fictícios realistas para viagens, autores, destinos, custos e interações |
+| Qualidade técnica | ✅ Validado | `npm run lint`, `npm run typecheck` e exportação web estática sem erros |
+| Publicação web | ✅ Online | Repositório público, GitHub Pages, HTTPS e configuração do subdiretório `/wander-mvp` |
+| Backend e dados reais | ⏳ Pendente | Supabase, autenticação real, base de dados, storage, RLS e sincronização |
+| Funcionalidades nativas | ⏳ Pendente | Mapas reais, câmara, uploads, notificações push e builds para as lojas |
+| Testes e lançamento | ⏳ Pendente | Testes unitários/E2E, acessibilidade completa, performance, analytics e preparação das stores |
+
+### Alterações implementadas
+
+- Auditoria visual completa do MVP com foco exclusivo na apresentação.
+- Reformulação visual para uma experiência mais natural, coerente e premium.
+- Criação e normalização do design system e dos componentes reutilizáveis.
+- Implementação dos principais ecrãs e percursos da rede social de viagens.
+- Inclusão de estados vazios, microcopy, feedback visual e conteúdo fictício credível.
+- Suporte de tema claro/escuro e internacionalização em português e inglês.
+- Preparação da versão web estática com 27 rotas exportadas.
+- Publicação do código no repositório público `MrExploit23/wander-mvp`.
+- Publicação da demo no GitHub Pages com HTTPS.
+- Correção da página inicial para abrir diretamente no ecrã de boas-vindas em alojamento estático.
+- Exclusão de configurações locais do editor através do `.gitignore`.
+
+### Próximo marco recomendado
+
+Transformar o protótipo visual num MVP funcional, começando por **Supabase + autenticação real + perfis**, sem alterar o visual já aprovado. O plano detalhado continua em [05-plano-fases.md](docs/05-plano-fases.md).
 
 ## Documentação
 
