@@ -13,7 +13,7 @@ export default function SignIn() {
 
   const submit = () => {
     setSignedIn(true);
-    router.replace('/(tabs)');
+    router.replace('/(tabs)/home');
   };
 
   return (

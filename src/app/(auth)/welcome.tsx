@@ -18,7 +18,7 @@ export default function Welcome() {
 
   const quickSignIn = () => {
     setSignedIn(true);
-    router.replace('/(tabs)');
+    router.replace('/(tabs)/home');
   };
 
   return (

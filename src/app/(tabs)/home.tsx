@@ -13,15 +13,13 @@ export default function Home() {
   const router = useRouter();
   const { t } = useTranslation();
   const trips = feedTrips();
-  const unread = notifications.filter((n) => n.unread).length;
+  const unread = notifications.filter((notification) => notification.unread).length;
 
   return (
     <Screen>
       <View style={styles.brandHeader}>
-        <BrandLogo size={30} />
-        <AppText variant="heading" style={styles.brandName}>
-          {t('common.appName')}
-        </AppText>
+        <BrandLogo size={34} />
+        <View style={styles.headerSpacer} />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('notifications.title')}
@@ -33,10 +31,16 @@ export default function Home() {
           </View>
         </Pressable>
       </View>
+
       <View style={styles.feedIntro}>
-        <AppText variant="title">{t('home.feedTitle')}</AppText>
-        <AppText tone="muted">{t('home.feedSubtitle')}</AppText>
+        <AppText variant="title" style={styles.feedTitle}>
+          {t('home.feedTitle')}
+        </AppText>
+        <AppText tone="muted" style={styles.feedSubtitle}>
+          {t('home.feedSubtitle')}
+        </AppText>
       </View>
+
       {trips.length === 0 ? (
         <EmptyState
           icon="earth-outline"
@@ -60,12 +64,13 @@ const styles = StyleSheet.create({
   brandHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
-    marginBottom: spacing.lg,
+    marginBottom: spacing.xl,
   },
-  brandName: { flex: 1 },
-  feedIntro: { gap: spacing.xs, marginBottom: spacing.xl },
-  list: { gap: spacing.lg },
+  headerSpacer: { flex: 1 },
+  feedIntro: { gap: spacing.xs, marginBottom: spacing.lg },
+  feedTitle: { maxWidth: 310, letterSpacing: -0.7 },
+  feedSubtitle: { maxWidth: 330, fontSize: 14, lineHeight: 20 },
+  list: { gap: 14 },
   dot: {
     position: 'absolute',
     top: 0,

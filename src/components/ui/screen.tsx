@@ -83,7 +83,7 @@ export function Screen({ children, title, showBack, headerRight, scroll = true, 
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  padded: { paddingHorizontal: spacing.lg },
+  padded: { paddingHorizontal: 20 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

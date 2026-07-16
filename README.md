@@ -31,6 +31,8 @@ Aplicação móvel (iOS e Android) onde os utilizadores criam, documentam, desco
 
 - Auditoria visual completa do MVP com foco exclusivo na apresentação.
 - Reformulação visual para uma experiência mais natural, coerente e premium.
+- Nova direção editorial baseada em fotografia: fundo branco, tipografia preta mais forte, cartões full-image com informação sobreposta e navegação inferior minimalista.
+- Feed movido para a rota dedicada `/home`, evitando conflitos entre a landing page pública e a navegação autenticada do protótipo.
 - Criação e normalização do design system e dos componentes reutilizáveis.
 - Implementação dos principais ecrãs e percursos da rede social de viagens.
 - Inclusão de estados vazios, microcopy, feedback visual e conteúdo fictício credível.

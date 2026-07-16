@@ -14,19 +14,21 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
-          height: 72,
-          paddingTop: 7,
-          paddingBottom: 8,
+          borderTopWidth: 1,
+          height: 76,
+          paddingTop: 8,
+          paddingBottom: 9,
+          boxShadow: '0 -6px 20px rgba(15,24,28,0.06)',
         },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: 10.5, fontWeight: '500' },
       }}>
       <Tabs.Screen
-        name="index"
+        name="home"
         options={{
           title: t('tabs.home'),
           tabBarIcon: ({ color, focused }) => (
@@ -47,20 +49,22 @@ export default function TabsLayout() {
         name="create"
         options={{
           title: t('tabs.create'),
+          tabBarLabel: () => null,
           tabBarIcon: () => (
             <LinearGradient
               colors={gradient}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{
-                width: 42,
-                height: 42,
+                width: 46,
+                height: 46,
                 borderRadius: radius.full,
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 8px 20px rgba(69,177,190,0.24)',
+                marginTop: -6,
+                boxShadow: '0 7px 18px rgba(47,175,192,0.34)',
               }}>
-              <Ionicons name="add" size={22} color={colors.onPrimary} />
+              <Ionicons name="add" size={25} color="#FFFFFF" />
             </LinearGradient>
           ),
         }}
@@ -70,7 +74,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.saved'),
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'bookmark' : 'bookmark-outline'} size={22} color={color} />
+            <Ionicons name={focused ? 'heart' : 'heart-outline'} size={22} color={color} />
           ),
         }}
       />

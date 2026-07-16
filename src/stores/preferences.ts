@@ -14,7 +14,7 @@ interface PreferencesState {
 }
 
 export const usePreferences = create<PreferencesState>((set) => ({
-  themeMode: 'system',
+  themeMode: 'light',
   language: 'pt',
   signedIn: false,
   setThemeMode: (themeMode) => set({ themeMode }),

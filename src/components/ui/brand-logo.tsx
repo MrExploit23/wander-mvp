@@ -1,8 +1,6 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { radius } from '@/lib/theme';
-import { useTheme } from '@/lib/useTheme';
+import { brand, radius } from '@/lib/theme';
 
 interface BrandLogoProps {
   size?: number;
@@ -13,36 +11,41 @@ interface BrandLogoProps {
  * Quando o ficheiro do logo estiver em assets/images/, substituir por <Image>.
  */
 export function BrandLogo({ size = 56 }: BrandLogoProps) {
-  const { gradient } = useTheme();
   return (
-    <LinearGradient
-      colors={gradient}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={[styles.badge, { width: size, height: size, borderRadius: size * 0.3 }]}>
+    <View style={[styles.mark, { width: size, height: size }]}>
       <Text
         accessibilityLabel="Wander"
-        style={[styles.letter, { fontSize: size * 0.58, lineHeight: size * 0.72 }]}>
+        style={[styles.letter, { fontSize: size * 0.8, lineHeight: size * 0.9, letterSpacing: size * -0.09 }]}>
         W
       </Text>
-      <View style={[styles.pinDot, { width: size * 0.11, height: size * 0.11, borderRadius: radius.full, right: size * 0.16, top: size * 0.2 }]} />
-    </LinearGradient>
+      <View
+        style={[
+          styles.accent,
+          {
+            width: size * 0.2,
+            height: size * 0.1,
+            borderRadius: radius.full,
+            right: size * 0.02,
+            top: size * 0.2,
+          },
+        ]}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  badge: {
+  mark: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   letter: {
-    color: '#FFFFFF',
-    fontWeight: '800',
+    color: brand.blue,
+    fontWeight: '900',
   },
-  // alusão ao pin de localização do logo
-  pinDot: {
+  accent: {
     position: 'absolute',
-    backgroundColor: '#FFFFFF',
-    opacity: 0.9,
+    backgroundColor: brand.teal,
+    transform: [{ rotate: '-38deg' }],
   },
 });
