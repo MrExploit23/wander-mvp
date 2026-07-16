@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
+# Wander — rede social para viajantes
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicação móvel (iOS e Android) onde os utilizadores criam, documentam, descobrem, avaliam, partilham e copiam viagens e itinerários.
 
-## Get started
+> Estado atual: **protótipo navegável** (frontend com dados fictícios, sem backend). Os documentos abaixo definem o produto, a arquitetura e o plano de implementação; o código atual corresponde à interface do MVP e servirá de base às fases seguintes.
 
-1. Install dependencies
+## Documentação
 
-   ```bash
-   npm install
-   ```
+| Documento | Conteúdo |
+|---|---|
+| [01-produto.md](docs/01-produto.md) | Visão, personas, jornadas, funcionalidades MVP e pós-MVP |
+| [02-stack-arquitetura.md](docs/02-stack-arquitetura.md) | Stack recomendada, arquitetura, mapas, fotografias, autenticação, variáveis de ambiente |
+| [03-modelo-dados.md](docs/03-modelo-dados.md) | Modelo de dados, relações, índices, regras de eliminação, políticas RLS |
+| [04-ecras-navegacao.md](docs/04-ecras-navegacao.md) | Mapa de ecrãs, navegação e princípios do design system |
+| [05-plano-fases.md](docs/05-plano-fases.md) | Plano de desenvolvimento por fases, critérios de aceitação, complexidade, backlog |
+| [06-riscos-decisoes.md](docs/06-riscos-decisoes.md) | Riscos, pressupostos e registo de decisões |
 
-2. Start the app
+## Stack (resumo)
 
-   ```bash
-   npx expo start
-   ```
+- **App**: React Native + Expo (TypeScript estrito), Expo Router, TanStack Query, Zustand, React Hook Form + Zod, i18next (pt-PT / en)
+- **Backend**: Supabase (PostgreSQL + RLS, Auth, Storage, Edge Functions), migrações versionadas via Supabase CLI
+- **Mapas**: `react-native-maps` (Apple Maps no iOS, Google Maps no Android); pesquisa de POIs através de Edge Function (chave nunca exposta no cliente)
+- **Testes**: Jest + React Native Testing Library; Maestro para E2E dos fluxos críticos
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Executar o protótipo
 
 ```bash
-npm run reset-project
+npm install
+npm run web        # pré-visualização no browser (viewport móvel)
+npm start          # QR code para Expo Go / dev build no telemóvel
+npm run lint && npm run typecheck
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+O protótipo é apenas interface: autenticação, cópia de viagens, gostos e comentários são simulados com dados em `src/mocks/`. O mapa é uma representação estática (o `react-native-maps` entra na fase 3). As variáveis de ambiente da versão final estão documentadas em [02-stack-arquitetura.md](docs/02-stack-arquitetura.md).
 
-### Other setup steps
+### Estrutura
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+src/app/            # ecrãs (Expo Router): (auth), (tabs), trip/[id], user/[username]…
+src/components/ui/  # design system: botões, cartões, chips, estados vazios…
+src/features/trip/  # separadores do detalhe: itinerário, mapa, fotos, despesas
+src/lib/            # tema (claro/escuro), i18n (pt/en), formatação de dinheiro/datas
+src/mocks/          # dados fictícios que alimentam todos os ecrãs
+src/stores/         # preferências (tema, idioma, sessão simulada)
+```
